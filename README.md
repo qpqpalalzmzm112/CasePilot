@@ -1,6 +1,6 @@
 # CasePilot
 
-[![CI](https://github.com/qpqpalalzmzm112/CasePilot/actions/workflows/ci.yml/badge.svg)](https://github.com/qpqpalalzmzm112/CasePilot/actions/workflows/ci.yml) [![coverage](https://img.shields.io/badge/coverage-97.29%25-brightgreen)](https://github.com/qpqpalalzmzm112/CasePilot)
+[![CI](https://github.com/qpqpalalzmzm112/CasePilot/actions/workflows/ci.yml/badge.svg)](https://github.com/qpqpalalzmzm112/CasePilot/actions/workflows/ci.yml) [![coverage](https://img.shields.io/badge/coverage-96.36%25-brightgreen)](https://github.com/qpqpalalzmzm112/CasePilot)
 
 > 中文需求文档 / OpenAPI 接口文档 → 按测试方法论生成结构化测试用例 → 导出禅道 Excel / pytest 骨架 / Markdown
 
@@ -417,7 +417,7 @@ $ casepilot judge output/bad_cases.xlsx --source examples/prd_numbered.md --stri
 | 预期结果模糊词命中 | 0（5 样例全量） | `pytest tests/test_clarity.py tests/test_fuzzy_gate.py` |
 | 幻觉溯源推测项（mock 产物） | 0（5 样例全量，步骤 + 预期全文检索） | `pytest tests/test_grounding.py` |
 | 虚构规则 / 规则改写拦截 | 「触发限流降级」标推测项、「30 分钟→30 秒」被拦截，--strict 删除生效 | `pytest tests/test_grounding.py` |
-| pytest 测试与覆盖率 | 543 项测试通过，覆盖率 **97.29%**（门禁 ≥80%） | `pytest --cov=casepilot --cov=evals --cov-fail-under=80` |
+| pytest 测试与覆盖率 | 714 项测试通过，覆盖率 **96.36%**（门禁 ≥80%） | `pytest --cov=casepilot --cov=evals --cov-fail-under=80` |
 
 ### 快速上手演示实录（gen → judge → eval 闭环）
 
@@ -538,12 +538,12 @@ $ casepilot api -i examples/openapi_petstore.yaml --emit pytest
 $ pytest --cov=casepilot --cov=evals --cov-fail-under=80
 ...
 ------------------------------------------------------------
-TOTAL                                     1617     52    97%
-Required test coverage of 80% reached. Total coverage: 96.78%
-396 passed in 12.72s
+TOTAL                                     2804    102    96%
+Required test coverage of 80% reached. Total coverage: 96.36%
+714 passed in 21.87s
 ```
 
-> 注：pytest 尾部两行为稳定输出（测试数 396、总覆盖率 96.78%），耗时随运行环境浮动。
+> 注：pytest 尾部两行为稳定输出（测试数 714、总覆盖率 96.36%），耗时随运行环境浮动。
 
 ### 面试讲解要点（3 个问答锚点）
 

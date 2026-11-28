@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 from typer.testing import CliRunner
@@ -51,6 +52,9 @@ def _case(**overrides) -> dict:
     return base
 
 
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+
+
 def _combined(result) -> str:
     """兼容 click 不同版本的输出捕获方式。"""
     out = result.output or ""
@@ -58,7 +62,11 @@ def _combined(result) -> str:
         out += result.stderr or ""
     except (ValueError, AttributeError):
         pass
-    return out
+    # 剥离 ANSI 样式码后再做文本断言：GitHub Actions（GITHUB_ACTIONS=true）触发
+    # typer 强制彩色渲染，OptionHighlighter 会在 --source 等选项词中间插入样式边界
+    # （'-' + ESC + '-source'），使子串断言被样式码切断。样式仅是呈现层，
+    # 剥离后断言语义不变：帮助文本必须真正包含选项名，选项缺失照样判失败。
+    return _ANSI_RE.sub("", out)
 
 
 class TestExtractNumericTokens:
