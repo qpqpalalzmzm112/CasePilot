@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### 修复
+
+- **CI 帮助文本断言在 GitHub Actions 彩色渲染下失败**：`GITHUB_ACTIONS=true` 触发 typer 强制彩色渲染，OptionHighlighter 在 `--source` / `--strict` 选项词中间插入 ANSI 样式边界，使 `tests/test_grounding.py` 的帮助文本子串断言被样式码切断（CI 矩阵 3.10 / 3.12 同时报 `1 failed`）；测试捕获助手 `_combined` 剥离 ANSI 样式码后再断言，语义不变（帮助文本必须真正包含选项名），本地可用 `GITHUB_ACTIONS=true` 复现与验证；README 覆盖率口径统一为实测 96.36%（badge 与文档数字此前为旧值残留）
+
 ### 新增
 
 - **迭代 10 · doctor 本地质检 + 解析缓存增量生成 + 引文豁免校准 + 模型分级**：
